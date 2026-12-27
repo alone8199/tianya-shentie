@@ -50,6 +50,7 @@
 ├── index.csv              总索引（编号、文件名、标题、作者、分类、字数、提取方式、来源仓库、原始文件）
 ├── posts/                 主库 270 篇，文件名 = 编号_标题.md
 ├── 新天涯恢复帖/           新天涯 tianya.net 恢复的 28 篇（T01–T28，仅首楼）
+├── skill/                 配套技能包「天涯.skill」：把 AI 调成天涯老哥口吻
 └── docs/
     ├── 去重记录.json       被合并的版本变体与被剔除的目录页清单
     ├── 来源仓库.csv        13 个上游仓库地址与贡献篇数
@@ -86,6 +87,17 @@
 - **重新切分/清洗**：正文中的 `### ` 级标题多为原 PDF 分页残留，可按需合并段落。
 
 ---
+
+## 四·附、配套技能包 skill/
+
+仓库里的 `skill/` 是从这 298 篇语料里蒸馏出的写作技能包（`天涯.skill`），含六种声口、语体指纹、词库、范文与自检脚本，用来让 AI 用天涯老哥的口吻说话。
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/alone8199/tianya-shentie.git /tmp/tianya
+cd /tmp/tianya && git sparse-checkout set skill && cp -r skill ~/.codebuddy/skills/tianya
+```
+
+也可以不安装，直接把 `skill/SKILL.md` 当系统提示词贴给任何模型。详见 `skill/README.md`。
 
 ## 五、来源与处理方法
 
