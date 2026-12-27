@@ -43,8 +43,12 @@ article img{max-width:100%}
       marked.setOptions({gfm:true,breaks:true});
       // 标题已单独展示，去掉正文首行重复的 # 标题
       body=body.replace(/^\s*#\s+.*\n+/, '');
-      doc.innerHTML='<div class="meta"><b>'+esc(fm['标题']||'')+'</b>　'+esc(fm['作者']||'')+'　'+esc(fm['分类']||'')+'　'+esc(fm['字数']||'')+' 字</div><article>'+marked.parse(body)+'</article>';
-      document.title=(fm['标题']||'阅读')+' · 天涯神帖全文库';
+      var hasMeta=!!(fm['标题']||fm['字数']);
+      var metaHtml=hasMeta?'<div class="meta"><b>'+esc(fm['标题']||'')+'</b>　'+esc(fm['作者']||'')+'　'+esc(fm['分类']||'')+'　'+(fm['字数']?esc(fm['字数'])+' 字':'')+'</div>':'';
+      doc.innerHTML=metaHtml+'<article>'+marked.parse(body)+'</article>';
+      var h1=body.match(/^#\s+(.+)$/m);
+      var t=fm['标题']||(h1?h1[1].trim():'阅读');
+      document.title=t+' · 天涯神帖全文库';
       stat.textContent=(fm['字数']?Number(fm['字数']).toLocaleString()+' 字':'');
     }else{
       doc.innerHTML='<div class="err">渲染库未加载（CDN 不可用），以下为纯文本。</div><pre></pre>';
