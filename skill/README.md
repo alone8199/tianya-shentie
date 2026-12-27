@@ -44,6 +44,7 @@ cd /tmp/tianya-shentie && git sparse-checkout set skill && cp -r skill ~/.codebu
 ```
 
 > 该仓库同时收录天涯神帖全文语料（`posts/`、`新天涯恢复帖/` 等），`skill/` 即本技能包。
+> 在线版：https://alone8199.github.io/tianya-shentie/
 
 重启会话或新开会话后生效。也可以不安装，直接把 `SKILL.md` 丢给任何模型当系统提示词用。
 

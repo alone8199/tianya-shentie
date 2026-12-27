@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阅读 · 天涯神帖全文库</title>
+<style>
+:root{--bg:#f7f4ee;--card:#fffdf9;--ink:#2b2620;--muted:#8a8175;--line:#e4dccd;--accent:#9a3b2e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 -apple-system,"PingFang SC","Microsoft YaHei","Noto Serif SC",serif}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px 18px;background:rgba(255,253,249,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);font:13px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.top a{color:var(--accent);text-decoration:none}.top a:hover{text-decoration:underline}
+.top .r{display:flex;gap:14px;align-items:center;white-space:nowrap;color:var(--muted)}
+.wrap{max-width:860px;margin:0 auto;padding:22px 20px 70px}
+.meta{font:13px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:22px}
+.meta b{color:var(--ink);font-weight:600}
+article h1{font-size:24px;line-height:1.4;margin:0 0 10px}
+article h2{font-size:19px;margin:1.6em 0 .6em;padding-left:10px;border-left:3px solid var(--accent)}
+article h3{font-size:16.5px;margin:1.4em 0 .5em}
+article p{margin:0 0 1em;text-align:justify;word-break:break-word}
+article blockquote{margin:1em 0;padding:6px 14px;border-left:3px solid #d8cdb8;background:#fbf7ee;color:#5d5548;font-size:15px}
+article pre{white-space:pre-wrap;word-break:break-word;background:#fbf7ee;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13px;line-height:1.7}
+article code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:#f3ecdd;padding:1px 4px;border-radius:4px}
+article hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+article img{max-width:100%}
+.loading{color:var(--muted);font-size:14px;padding:30px 0}
+.err{color:#9a3b2e;background:#fbeee9;border:1px solid #efd3c8;padding:12px 14px;border-radius:8px;font-size:14px}
+</style></head><body>
+<div class="top"><a href="./">← 返回目录</a><div class="r"><span id="stat"></span><a id="raw" href="#" target="_blank" rel="noopener">原始 Markdown</a><a href="https://github.com/alone8199/tianya-shentie" target="_blank" rel="noopener">仓库</a></div></div>
+<div class="wrap"><div id="doc"><div class="loading">正在加载正文…</div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+(function(){
+  const params=new URLSearchParams(location.search);
+  const file=params.get('file')||'';
+  const doc=document.getElementById('doc');
+  const stat=document.getElementById('stat');
+  const raw=document.getElementById('raw');
+  if(!file){doc.innerHTML='<div class="err">缺少 file 参数。请从 <a href="./">目录页</a> 进入。</div>';return;}
+  const url=file.split('/').map(encodeURIComponent).join('/');
+  raw.href=url;
+  fetch(url).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).then(function(t){
+    var fm={}, body=t;
+    var m=t.match(/^---\n([\s\S]*?)\n---\n/);
+    if(m){ fm={}; m[1].split('\n').forEach(function(l){var i=l.indexOf(': ');if(i>0)fm[l.slice(0,i)]=l.slice(i+2);}); body=t.slice(m[0].length); }
+    if(marked){
+      marked.setOptions({gfm:true,breaks:true});
+      // 标题已单独展示，去掉正文首行重复的 # 标题
+      body=body.replace(/^\s*#\s+.*\n+/, '');
+      doc.innerHTML='<div class="meta"><b>'+esc(fm['标题']||'')+'</b>　'+esc(fm['作者']||'')+'　'+esc(fm['分类']||'')+'　'+esc(fm['字数']||'')+' 字</div><article>'+marked.parse(body)+'</article>';
+      document.title=(fm['标题']||'阅读')+' · 天涯神帖全文库';
+      stat.textContent=(fm['字数']?Number(fm['字数']).toLocaleString()+' 字':'');
+    }else{
+      doc.innerHTML='<div class="err">渲染库未加载（CDN 不可用），以下为纯文本。</div><pre></pre>';
+      doc.querySelector('pre').textContent=body;
+    }
+  }).catch(function(e){
+    doc.innerHTML='<div class="err">加载失败：'+esc(e.message)+'（文件：'+esc(file)+'）</div>';
+  });
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+})();
+</script>
+</body></html>
