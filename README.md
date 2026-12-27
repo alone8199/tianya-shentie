@@ -129,6 +129,13 @@ cd /tmp/tianya && git sparse-checkout set skill && cp -r skill ~/.codebuddy/skil
 - 作者、分类判断有误
 - 对某个渠道的核查结论有不同意见，或知道新的可用来源
 
-发现问题请直接到 GitHub Issues 提交：<https://github.com/alone8199/tianya-shentie/issues>
+发现问题请直接到 GitHub Issues 提交：<https://github.com/alone8199/tianya-shentie/issues>，新建 Issue 时可从四个模板里选：
+
+| 模板 | 适用情况 |
+| --- | --- |
+| **内容纠错 / 补充** | 错字、段落缺失截断、标题与正文不符、编号重复或跳号、分类放错、重复收录、正文疑为伪造 |
+| **访问 / 下载故障** | 阅读页空白、目录或筛选异常、压缩包损坏、skill 安装失败 |
+| **版权申诉 / 下架申请** | 作者或授权方要求移除指定篇目，或整库下线 |
+| **收录 / 补全建议** | 提供可公开匿名访问的完整来源，补全新天涯恢复帖的后续楼层或推荐新篇目 |
 
 提交时请尽量附上 `index.csv` 中的编号或 `posts/`、`新天涯恢复帖/` 下的文件名，方便定位。版权方要求下架某篇内容同样可以通过 Issues 提出，核实后会删除对应文件。
