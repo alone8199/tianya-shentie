@@ -1,0 +1,47 @@
+name: 内容纠错 / 补充
+description: 错字、段落缺失、标题与正文不符、编号重复或跳号、分类放错、重复收录等
+title: "[纠错] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢帮忙校准。本库由 AI 自动搜集、整理与去重，难免有误；指出具体篇目和位置能大幅加快处理。
+        提交前请尽量先对照线上站点确认，并留意**一篇只开一个 Issue**。
+  - type: input
+    id: item
+    attributes:
+      label: 涉及篇目
+      description: 帖子编号（例：0123）、新天涯编号（例：T05）或文件名
+      placeholder: "0123 / T05 / posts/0123-xxx.md"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 错字 / 标点 / 繁简混排
+        - 段落缺失或正文截断
+        - 标题与正文不符，或标题为文件名占位
+        - 编号重复 / 跳号
+        - 分类放错
+        - 重复收录（同一篇出现两个编号）
+        - 疑似伪造 / 拼接 / 与真实原帖不符
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 具体说明
+      description: 哪个位置、原文怎么写、应改成什么。有截图可直接粘贴到本框。
+      placeholder: |
+        例：第 3 段「……」应为「……」
+        或：0137 与 0204 正文前 90% 相同，属重复收录。
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 核对来源（可选）
+      description: 原帖链接、书籍页码、网盘文件名等，便于复核。

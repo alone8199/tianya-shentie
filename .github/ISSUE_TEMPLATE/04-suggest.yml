@@ -1,0 +1,49 @@
+name: 收录 / 补全建议
+description: 提供可以公开获取的完整原帖来源，补全只留首楼的篇目或新增整篇
+title: "[收录] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本库目前收录 298 篇可公开获取的全文，`新天涯恢复帖/` 下另有 28 篇只有首楼。
+        如果你手上有**可公开访问、无需登录**的完整来源，欢迎提供，核验后会补入并更新索引。
+        不接受私聊传文件、付费资源或来源不明的内容。
+  - type: input
+    id: title
+    attributes:
+      label: 帖子标题
+      placeholder: "例：xxx 年在体制内的一些见闻"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: 来源链接
+      description: 需可匿名访问；网页存档、公开仓库、公开文档均可
+      placeholder: "https://…"
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: 属于哪种情况
+      options:
+        - 补全新天涯恢复帖的后续楼层
+        - 新增一篇本库未收录的帖子
+        - 现有篇目版本不全，有更完整的版本
+        - 现有篇目疑为删改版，有原版
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: 补充说明（可选）
+      description: 楼层范围、发布时间、作者名，或与该帖相关的背景。
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 上述来源可公开匿名访问，不涉及付费、登录墙或私域文件
+          required: true
+        - label: 我了解本库仅作学习研究之用，收录不代表对内容真实性背书

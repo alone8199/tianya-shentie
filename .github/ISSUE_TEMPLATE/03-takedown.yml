@@ -1,0 +1,52 @@
+name: 版权申诉 / 下架申请
+description: 作者本人或授权方要求移除特定篇目、或以整库方式处理
+title: "[下架] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本库只做公开流传内容的搜集、整理与去重，**不作任何商业用途**，也不主张任何原创权利。
+        收到有效申诉后会核验并移除对应篇目（必要时整库下线），处理结果会在本 Issue 内回复。
+
+        为保护隐私，**请勿在此公开身份证号、家庭住址等敏感信息**；仅需说明权属关系与可联系的方式。
+  - type: input
+    id: items
+    attributes:
+      label: 涉及篇目
+      description: 编号或标题；整库下线请填「整库」
+      placeholder: "0123、0137 / 整库"
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: 申诉人身份
+      options:
+        - 作者本人
+        - 作者授权的代理人 / 律师事务所
+        - 出版社 / 平台 / 版权代理机构
+        - 其他权利人
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: 权属与理由说明
+      description: 简述作品归属、首次发表位置、被收录情况；如有原始链接或截图可粘贴。
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: 联系方式
+      description: 邮箱或其他可回复渠道（GitHub 账号亦可）。仅用于本次申诉沟通。
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我确认以上信息属实，并知悉虚假申诉可能需承担相应责任
+          required: true
+        - label: 我知悉移除操作会保留在仓库提交记录中，若需彻底清理历史可另行说明

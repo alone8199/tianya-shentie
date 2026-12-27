@@ -1,0 +1,48 @@
+name: 访问 / 下载故障
+description: 阅读页打不开、目录页异常、压缩包损坏、链接失效、skill 安装失败
+title: "[故障] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        线上站点由 GitHub Pages 托管，偶发 404 或加载慢通常与网络有关，可先刷新或换网络重试再反馈。
+  - type: dropdown
+    id: where
+    attributes:
+      label: 出故障的位置
+      options:
+        - 首页 index.html
+        - 目录页 catalog.html
+        - 阅读页 reader.html（某篇正文不显示 / 空白）
+        - 仓库压缩包下载或解压
+        - skill 安装或调用
+        - 搜索 / 分类筛选 / 分页
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: item
+    attributes:
+      label: 涉及篇目（可选）
+      description: 编号或文件名；整站故障可填「全部」
+      placeholder: "0123 / 全部"
+  - type: input
+    id: env
+    attributes:
+      label: 浏览器与设备
+      description: 例：Chrome 131 / Windows 11，Safari / iPhone
+  - type: textarea
+    id: detail
+    attributes:
+      label: 现象描述
+      description: 点了什么、看到什么、报错文字或截图。控制台红色报错一并发上来最好。
+    validations:
+      required: true
+  - type: checkboxes
+    id: tried
+    attributes:
+      label: 已尝试
+      options:
+        - label: 已强制刷新（Ctrl/Cmd+Shift+R）或清缓存重试
+        - label: 已换浏览器或换网络重试
+        - label: 已确认不是本地文件缺失或解压未完成

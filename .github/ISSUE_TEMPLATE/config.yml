@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 先在线阅读（Pages 站点）
+    url: https://alone8199.github.io/tianya-shentie/
+    about: 提交前建议先在线上站点确认问题是否同样存在，并记下篇目编号。
+  - name: 查看完整目录与索引
+    url: https://alone8199.github.io/tianya-shentie/catalog.html
+    about: 可按编号、标题、分类检索全部篇目，便于核对重复、跳号与分类错误。
